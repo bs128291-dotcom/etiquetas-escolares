@@ -1,2 +1,5 @@
-# etiquetas-escolares
-aplicativo de etiquetas escolares personalizadas -papelaria vale encantado
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Vale Encantado - Etiquetas Escolares')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
