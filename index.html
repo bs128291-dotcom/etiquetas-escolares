@@ -1,107 +1,53 @@
-<h2 class="preview-title">Pré-visualização</h2>
-<section class="panel">
-<div id="preview">
-<p>Preencha os dados e clique em criar.</p>
-</div>
-<div class="actions">
-<button onclick="window.print()">IMPRIMIR / SALVAR EM PDF</button>
-<button class="secondary" onclick="limpar()">LIMPAR</button>
-</div>
-</section>
-</main>
+if (imagemSelecionada) {
+      const imagem = document.createElement("img");
+      imagem.src = imagemSelecionada;
+      imagem.alt = "Imagem escolhida";
+      etiqueta.appendChild(imagem);
+    }
 
-<footer>
-Papelaria Vale Encantado • Feito com carinho 🌷
-</footer>
+    const nomeEl = document.createElement("div");
+    nomeEl.className = "child-name";
+    nomeEl.textContent = nome;
+    etiqueta.appendChild(nomeEl);
 
-<script>
-let fotoData="";
+    const escolaEl = document.createElement("div");
+    escolaEl.className = "school";
+    escolaEl.textContent = escola;
+    etiqueta.appendChild(escolaEl);
 
-document.getElementById("foto").addEventListener("change",function(e){
- const file=e.target.files[0];
- if(!file){fotoData="";return}
- if(!file.type.startsWith("image/")){
-  alert("Escolha uma imagem válida.");
-  return;
- }
- if(file.size>5*1024*1024){
-  alert("A foto deve ter no máximo 5 MB.");
-  e.target.value="";
-  return;
- }
- const reader=new FileReader();
- reader.onload=()=>fotoData=reader.result;
- reader.readAsDataURL(file);
-});
+    const turmaEl = document.createElement("div");
+    turmaEl.className = "class-info";
+    turmaEl.textContent = [serie, turma].filter(Boolean).join(" • ");
+    etiqueta.appendChild(turmaEl);
 
-const temas={
- rosa:["#bd648e","#fff0f6"],
- azul:["#2878b9","#eaf6ff"],
- princesa:["#a65ab4","#f8eaff"],
- dino:["#37834d","#e9f8e9"],
- futebol:["#267d53","#e8f7ed"],
- espaco:["#514b9c","#eeedff"],
- arco:["#c45b8d","#fff0fa"],
- neutro:["#e07836","#fff4e8"]
-};
+    preview.appendChild(etiqueta);
+  }
+}
 
-function gerar(){
- const nome=document.getElementById("nome").value.trim();
- const serie=document.getElementById("serie").value.trim();
- const tema=document.getElementById("tema").value;
- const avatar=document.getElementById("avatar").value;
- const tipo=document.getElementById("tipo").value;
-
- if(!nome||!serie){
-  alert("Preencha o nome da criança e a série.");
-  return;
- }
-
- const [cor,fundo]=temas[tema];
- const area=document.getElementById("preview");
- area.innerHTML="";
-
- for(let i=0;i<10;i++){
-  const etiqueta=document.createElement("div");
-  etiqueta.className="sticker "+tipo;
-  etiqueta.style.setProperty("--color",cor);
-  etiqueta.style.setProperty("--bg",fundo);
-
-  if(fotoData){
-   const img=document.createElement("img");
-   img.src=fotoData;
-   img.alt="Foto da criança";
-   etiqueta.appendChild(img);
-  }else{
-   const cara=document.createElement("span");
-   cara.className="avatar";
-   cara.textContent=avatar;
-   etiqueta.appendChild(cara);
+function imprimir() {
+  if (!document.querySelector("#preview .label-card")) {
+    alert("Primeiro clique em CRIAR ETIQUETAS.");
+    return;
   }
 
-  const nomeEl=document.createElement("strong");
-  nomeEl.textContent=nome;
-
-  const serieEl=document.createElement("small");
-  serieEl.textContent=serie;
-
-  etiqueta.appendChild(nomeEl);
-  etiqueta.appendChild(serieEl);
-  area.appendChild(etiqueta);
- }
+  window.print();
 }
 
-function limpar(){
- document.getElementById("nome").value="";
- document.getElementById("serie").value="";
- document.getElementById("foto").value="";
- document.getElementById("tema").selectedIndex=0;
- document.getElementById("tipo").selectedIndex=0;
- document.getElementById("avatar").selectedIndex=0;
- fotoData="";
- document.getElementById("preview").innerHTML=
- "<p>Preencha os dados e clique em criar.</p>";
+function limpar() {
+  document.getElementById("nome").value = "";
+  document.getElementById("escola").value = "";
+  document.getElementById("serie").value = "";
+  document.getElementById("turma").value = "";
+  document.getElementById("tema").selectedIndex = 0;
+  document.getElementById("tamanho").selectedIndex = 0;
+  document.getElementById("quantidade").value = 10;
+  document.getElementById("foto").value = "";
+  imagemSelecionada = "";
+
+  document.getElementById("preview").innerHTML =
+    "<p>Preencha os dados e clique em criar.</p>";
 }
 </script>
+
 </body>
 </html>
