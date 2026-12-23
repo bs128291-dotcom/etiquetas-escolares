@@ -1,4 +1,53 @@
-if (imagemSelecionada) {
+const nome = document.getElementById("nome").value.trim();
+  const escola = document.getElementById("escola").value.trim();
+  const serie = document.getElementById("serie").value.trim();
+  const turma = document.getElementById("turma").value.trim();
+  const tema = document.getElementById("tema").value;
+  const tamanho = document.getElementById("tamanho").value;
+  const quantidade = Number(document.getElementById("quantidade").value);
+
+  if (!nome) {
+    alert("Digite o nome da criança!");
+    return;
+  }
+
+  if (!Number.isInteger(quantidade)  quantidade < 1  quantidade > 100) {
+    alert("Escolha uma quantidade entre 1 e 100.");
+    return;
+  }
+
+  const cores = {
+    rosa: "#fff1f7",
+    azul: "#eaf5ff",
+    lilas: "#f4edff",
+    verde: "#edfff0",
+    amarelo: "#fffbe2",
+    arco: "#fff0e8"
+  };
+
+  const medidas = tamanho.split("x");
+  const largura = Number(medidas[0]);
+  const altura = Number(medidas[1]);
+
+  const preview = document.getElementById("preview");
+  preview.innerHTML = "";
+
+  const colunas = Math.max(1, Math.floor(18 / largura));
+
+  preview.style.display = "grid";
+  preview.style.gridTemplateColumns =
+    repeat(${colunas}, ${largura}cm);
+
+  for (let i = 0; i < quantidade; i++) {
+
+    const etiqueta = document.createElement("div");
+    etiqueta.className = "etiqueta";
+
+    etiqueta.style.width = largura + "cm";
+    etiqueta.style.height = altura + "cm";
+    etiqueta.style.backgroundColor = cores[tema];
+
+    if (imagemSelecionada) {
       const imagem = document.createElement("img");
       imagem.src = imagemSelecionada;
       imagem.alt = "Imagem escolhida";
@@ -6,31 +55,22 @@ if (imagemSelecionada) {
     }
 
     const nomeEl = document.createElement("div");
-    nomeEl.className = "child-name";
+    nomeEl.className = "nome";
     nomeEl.textContent = nome;
     etiqueta.appendChild(nomeEl);
 
     const escolaEl = document.createElement("div");
-    escolaEl.className = "school";
+    escolaEl.className = "detalhes";
     escolaEl.textContent = escola;
     etiqueta.appendChild(escolaEl);
 
-    const turmaEl = document.createElement("div");
-    turmaEl.className = "class-info";
-    turmaEl.textContent = [serie, turma].filter(Boolean).join(" • ");
-    etiqueta.appendChild(turmaEl);
+    const info = document.createElement("div");
+    info.className = "detalhes";
+    info.textContent = serie + " | Turma " + turma;
+    etiqueta.appendChild(info);
 
     preview.appendChild(etiqueta);
   }
-}
-
-function imprimir() {
-  if (!document.querySelector("#preview .label-card")) {
-    alert("Primeiro clique em CRIAR ETIQUETAS.");
-    return;
-  }
-
-  window.print();
 }
 
 function limpar() {
@@ -42,10 +82,13 @@ function limpar() {
   document.getElementById("tamanho").selectedIndex = 0;
   document.getElementById("quantidade").value = 10;
   document.getElementById("foto").value = "";
+
   imagemSelecionada = "";
 
   document.getElementById("preview").innerHTML =
     "<p>Preencha os dados e clique em criar.</p>";
+
+  document.getElementById("preview").style.display = "flex";
 }
 </script>
 
